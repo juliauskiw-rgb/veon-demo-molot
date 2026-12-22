@@ -1,0 +1,184 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import "../styles/home.css";
+const tel = "tel:+380965220067", viber = "viber://chat?number=%2B380970682686", mail = "mailto:molot.ukraina@gmail.com";
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Львів, вул. Городоцька, 174");
+const soon = "Розділ у розробці";
+const bars = [
+  { id: "atb", img: "h-atb", big: "500 м²", name: "Супермаркет «АТБ-Маркет», Винники", what: "Фундаментні балки й підпірні стіни", alt: "Траншея з опалубкою під фундамент супермаркету у Винниках" },
+  { id: "birky", img: "h-birky", big: "2600 м²", name: "Складське приміщення, Бірки", what: "Земляні роботи, фундаменти, каркас", alt: "Сталевий каркас складу в Бірках" },
+  { id: "admin", img: "h-admin", big: "5800 м²", name: "Адміністративна будівля", what: "Будівництво під ключ", alt: "Багатоповерхова адміністративна будівля під час будівництва" },
+  { id: "muchna", img: "h-muchna", big: "25 квартир", name: "Львів, вул. Мучна", what: "Ремонт під ключ", alt: "Вітальня з жовтим диваном у квартирі на вулиці Мучній" },
+  { id: "provesin", img: "h-provesin", big: "220 м²", name: "Котедж у «Провесіні»", what: "Ремонт під ключ", alt: "Сходи зі скляним огородженням у котеджі «Провесінь»" },
+];
+const start = 2;
+const stages = [
+  { id: "zero", name: "Нульовий цикл", img: "s-zero", w: 1280, h: 725, alt: "Арматурна сітка на будівельному майданчику", list: ["Геодезія та проєкт виконання робіт", "Розчищення й підготовка території", "Котловани, траншеї, вивезення ґрунту", "Подушки, ущільнення, планування"] },
+  { id: "frame", name: "Каркас", img: "s-frame", w: 1280, h: 590, alt: "Сталевий і бетонний каркас складського приміщення", list: ["Фундаменти різних типів", "Монолітні стіни, колони й перекриття", "Металоконструкції: креслення, виготовлення, монтаж", "Монтаж збірних конструкцій"] },
+  { id: "shell", name: "Стіни й дах", img: "s-shell", w: 1280, h: 590, alt: "Склад із зведеними стінами та воротами", list: ["Зведення стін", "Капітальні дахи та м’які покрівлі", "Гідроізоляція", "Оздоблення фасадів"] },
+  { id: "finish", name: "Оздоблення", img: "s-finish", w: 960, h: 1280, alt: "Їдальня після ремонту: дерев’яний стіл і рейкова стеля", list: ["Чистове оздоблення", "Ремонт квартир, котеджів, офісів", "Капітальний ремонт будівель", "Ремонт під ключ"] },
+];
+const nav = [["#objects", "Об’єкти"], ["#stages", "Етапи робіт"], ["#services", "Послуги"], ["#terms", "Умови"], ["#contacts", "Контакти"]];
+const ld = { "@context": "https://schema.org", "@type": "GeneralContractor", name: "Молот Україна", legalName: "ТОВ «МОЛОТ УКРАЇНА»", telephone: ["+380965220067", "+380674566464"], email: "molot.ukraina@gmail.com", address: { "@type": "PostalAddress", streetAddress: "вул. Городоцька, 174, офіс 206", addressLocality: "Львів", addressCountry: "UA" }, openingHours: "Mo-Sa 09:00-21:00", sameAs: ["https://www.instagram.com/molot_ukraina/", "https://www.facebook.com/people/Будівельна-компанія-Молот-Україна/100063466093878/"] };
+const pic = (n: string) => ({ src: `img/${n}-l.webp`, srcset: `img/${n}-s.webp 640w, img/${n}-l.webp 1280w` });
+---
+<Base lang="uk" title="Будівництво та ремонт у Львові під ключ — Молот Україна" description="Будуємо склади, комерційні та приватні будинки, ремонтуємо квартири у Львові та області. Гарантія 5 років, вартість і терміни в договорі.">
+  <Fragment slot="head">
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="theme-color" content="#17191B" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="bar" slot="header">
+    <div class="container bar__in">
+      <a class="bar__logo" href="#top"><img src="logo.png" width="163" height="240" alt="Молот Україна, на початок сторінки" /></a>
+      <nav class="bar__nav" id="nav" aria-label="Головна навігація">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+      <a class="bar__tel" href={tel}><span class="bar__num">+380 96 522 0067</span><span class="bar__short">Подзвонити</span></a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    </div>
+  </header>
+
+  <Section id="hero" class="hero" rec="R-001,R-006,R-007,R-008">
+    <div class="container hero__in">
+      <div class="hero__text">
+        <h1>Будуємо у Львові: від фундаменту складу до ключів від квартири</h1>
+        <p class="hero__lead">Склади, комерційні та приватні будинки, ремонт. Гарантія 5 років на будівельні роботи.</p>
+        <div class="acts">
+          <a class="btn" href={tel}>Подзвонити</a>
+          <a class="btn btn--line" href={viber}>Написати у Viber</a>
+        </div>
+        <p class="hero__hours">Приймаємо дзвінки пн–сб, 9:00–21:00</p>
+      </div>
+      <div class="shield">
+        <div class="shield__bars" role="group" aria-label="П’ять об’єктів компанії">
+          {bars.map((b, i) => (
+            <button type="button" class={`slat slat--${i}`} aria-pressed={i === start ? "true" : "false"} aria-label={`${b.name}, ${b.big}`} data-big={b.big} data-name={b.name} data-what={b.what} data-href={`#o-${b.id}`}>
+              <img src={`img/${b.img}-l.webp`} srcset={`img/${b.img}-s.webp 200w, img/${b.img}-l.webp 480w`} sizes="(max-width: 900px) 19vw, 11vw" width="480" height="1143" alt={b.alt} fetchpriority={i === start ? "high" : undefined} />
+            </button>
+          ))}
+        </div>
+        <p class="shield__hint">Натисніть на фото, щоб побачити об’єкт</p>
+        <p class="shield__cap" aria-live="polite">
+          <strong>{bars[start].big}</strong>
+          <span><b>{bars[start].name}</b><i>{bars[start].what}</i></span>
+          <a href={`#o-${bars[start].id}`}>До об’єкта</a>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="objects" class="objects" rec="R-002,R-009">
+    <div class="container">
+      <div class="head">
+        <h2>П’ять наших об’єктів, від&nbsp;220 до&nbsp;5800&nbsp;м²</h2>
+        <p>Загалом компанія виконала понад 50 об’єктів під ключ. Ці п’ять можна роздивитися ближче.</p>
+      </div>
+      <article class="lead-obj" id="o-admin" data-reveal>
+        <img {...pic("o-admin")} sizes="(max-width: 900px) 100vw, 66vw" width="1280" height="960" loading="lazy" alt="Адміністративна будівля: багатоповерховий корпус, кран і прибудова" />
+        <div class="lead-obj__txt"><p class="num">5800&nbsp;м²</p><h3>Адміністративна будівля</h3><p>Будівництво під ключ.</p></div>
+      </article>
+      <article class="obj" id="o-birky" data-reveal>
+        <p class="num">2600&nbsp;м²</p>
+        <div class="obj__txt"><h3>Складське приміщення, Бірки</h3><p>Земляні роботи, фундаменти, залізобетонний каркас адміністративного корпусу.</p><p class="term">10 місяців</p></div>
+        <div class="obj__pics obj__pics--wide"><img {...pic("o-birky1")} sizes="(max-width: 900px) 50vw, 24vw" width="1280" height="590" loading="lazy" alt="Каркас адміністративного корпусу складу в Бірках" /><img {...pic("o-birky2")} sizes="(max-width: 900px) 50vw, 24vw" width="1280" height="590" loading="lazy" alt="Складський зал у Бірках зсередини" /></div>
+      </article>
+      <article class="obj" id="o-atb" data-reveal>
+        <p class="num">500&nbsp;м²</p>
+        <div class="obj__txt"><h3>Супермаркет «АТБ-Маркет», Винники</h3><p>Залізобетонні стяжки стаканного типу, фундаментні балки, підпірні стіни.</p></div>
+        <div class="obj__pics"><img {...pic("o-atb1")} sizes="(max-width: 900px) 50vw, 24vw" width="1200" height="1600" loading="lazy" alt="Готова підпірна стіна супермаркету у Винниках" /><img {...pic("o-atb2")} sizes="(max-width: 900px) 50vw, 24vw" width="1200" height="1600" loading="lazy" alt="Підпірна стіна з гідроізоляцією вздовж траншеї" /></div>
+      </article>
+      <article class="obj" id="o-muchna" data-reveal>
+        <p class="num">25 квартир</p>
+        <div class="obj__txt"><h3>Львів, вул. Мучна</h3><p>Ремонт під ключ, кожна квартира 50–100&nbsp;м².</p><p class="term">9 місяців</p></div>
+        <div class="obj__pics"><img {...pic("o-muchna1")} sizes="(max-width: 900px) 50vw, 24vw" width="1200" height="1600" loading="lazy" alt="Кухня-вітальня із зеленим диваном на вулиці Мучній" /><img {...pic("o-muchna2")} sizes="(max-width: 900px) 50vw, 24vw" width="1600" height="1066" loading="lazy" alt="Спальня з темною стіною на вулиці Мучній" /></div>
+      </article>
+      <article class="obj" id="o-provesin" data-reveal>
+        <p class="num">220&nbsp;м²</p>
+        <div class="obj__txt"><h3>Котедж у «Провесіні»</h3><p>Ремонт під ключ.</p><p class="term">8 місяців</p></div>
+        <div class="obj__pics"><img {...pic("o-prov1")} sizes="(max-width: 900px) 50vw, 24vw" width="960" height="1280" loading="lazy" alt="Ванна кімната з живим мохом на стінах" /><img {...pic("o-prov2")} sizes="(max-width: 900px) 50vw, 24vw" width="960" height="1280" loading="lazy" alt="Ванна з підсвіченою нішею" /></div>
+      </article>
+    </div>
+  </Section>
+
+  <Section id="stages" class="stages">
+    <div class="container stages__in">
+      <div class="stages__side">
+        <h2>Один підрядник від котловану до оздоблення</h2>
+        <div class="tabs" role="tablist" aria-label="Етапи робіт" aria-orientation="vertical">
+          {stages.map((s, i) => <button type="button" role="tab" id={`t-${s.id}`} aria-controls={`p-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{s.name}</button>)}
+        </div>
+      </div>
+      <div class="panels">
+        {stages.map((s, i) => (
+          <div class="panel" role="tabpanel" id={`p-${s.id}`} aria-labelledby={`t-${s.id}`} data-on={i === 0 ? "true" : undefined}>
+            <img {...pic(s.img)} sizes="(max-width: 900px) 100vw, 56vw" width={s.w} height={s.h} loading="lazy" alt={s.alt} />
+            <ul>{s.list.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="services" class="services" rec="R-003">
+    <div class="container">
+      <h2>Будинок, склад чи&nbsp;ремонт</h2>
+      <div class="kinds">
+        <div class="kind"><h3>Приватний будинок</h3><p>Будівництво будинків і котеджів, чистове оздоблення.</p><h4>Підготуйте до розмови</h4><p>Адресу ділянки, бажану площу, проєкт, якщо він уже є.</p><FutureLink note={soon} class="more">Докладніше про будинки</FutureLink></div>
+        <div class="kind"><h3>Склад або комерційний об’єкт</h3><p>Нове будівництво, реконструкція складів, капітальний ремонт будівель.</p><h4>Підготуйте до розмови</h4><p>Призначення будівлі, площу, проєкт або технічне завдання.</p><FutureLink note={soon} class="more">Докладніше про склади</FutureLink></div>
+        <div class="kind"><h3>Ремонт</h3><p>Квартири, котеджі та офіси під ключ, капітальний ремонт будівель.</p><h4>Підготуйте до розмови</h4><p>Площу, план приміщення, дизайн-проєкт, якщо він є.</p><FutureLink note={soon} class="more">Докладніше про ремонт</FutureLink></div>
+      </div>
+      <p class="services__mail">Є готовий проєкт? Надішліть його на <a href={mail}>molot.ukraina@gmail.com</a> для розрахунку вартості.</p>
+      <div class="acts"><a class="btn" href={tel}>Подзвонити</a><a class="btn btn--line" href={viber}>Написати у Viber</a></div>
+    </div>
+  </Section>
+
+  <Section id="terms" class="terms" rec="R-004">
+    <div class="container terms__in">
+      <div class="terms__big"><p class="terms__num">5 років</p><p>гарантії на будівельні роботи</p></div>
+      <div>
+        <h2>Домовленості залишаються в договорі</h2>
+        <dl>
+          <div><dt>Вартість</dt><dd>Не змінюється в процесі будівництва.</dd></div>
+          <div><dt>Терміни</dt><dd>Прописуємо в договорі й дотримуємося.</dd></div>
+          <div><dt>Звіт</dt><dd>Ділимо роботу на етапи та детально звітуємо за кожен.</dd></div>
+          <div><dt>Матеріали</dt><dd>Закуповуємо самі в перевірених постачальників і віддаємо всі чеки.</dd></div>
+          <div><dt>Люди</dt><dd>Електрики, покрівельники та інші фахівці працюють у штаті.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="start" class="start" rec="R-005">
+    <div class="container">
+      <h2>П’ять кроків до&nbsp;початку робіт</h2>
+      <ol>
+        <li><h3>Дзвінок</h3><p>Телефонуєте або пишете нам.</p></li>
+        <li><h3>Зустріч</h3><p>На вашому об’єкті або в нашому офісі.</p></li>
+        <li><h3>Кошторис</h3><p>Розраховуємо вартість.</p></li>
+        <li><h3>Договір</h3><p>Фіксуємо вартість і терміни.</p></li>
+        <li><h3>Початок робіт</h3><p>Виходимо на об’єкт.</p></li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts">
+    <div class="container contacts__in">
+      <div>
+        <h2>Розкажіть про свій об’єкт</h2>
+        <a class="contacts__tel" href={tel}>+380 96 522 0067</a>
+        <div class="acts"><a class="btn" href={viber}>Написати у Viber</a><a class="btn btn--line" href={mail}>Надіслати лист</a></div>
+      </div>
+      <dl>
+        <div><dt>Ще один телефон</dt><dd><a href="tel:+380674566464">+380 67 456 6464</a></dd></div>
+        <div><dt>Офіс</dt><dd><a href={map} target="_blank" rel="noopener">Львів, вул. Городоцька, 174, офіс 206, ДЦ «Вулик»</a></dd></div>
+        <div><dt>Дзвінки</dt><dd>Пн–сб, 9:00–21:00</dd></div>
+        <div><dt>Нові роботи</dt><dd><a href="https://www.instagram.com/molot_ukraina/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/people/Будівельна-компанія-Молот-Україна/100063466093878/" target="_blank" rel="noopener">Facebook</a></dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <footer class="foot" slot="footer"><div class="container foot__in"><p>ТОВ «МОЛОТ УКРАЇНА», Львів</p><FutureLink note={soon}>Політика конфіденційності</FutureLink><a href="#top">На початок</a></div></footer>
+  <script src="../scripts/home.ts"></script>
+</Base>

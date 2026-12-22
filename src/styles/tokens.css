@@ -1,0 +1,34 @@
+/* Hallmark · shape: showcase · genre: playful · theme: custom · job: hire · idea: "Знак компанії стає вікном на її об'єкти" · vibe: "direct, heavy, sunlit, concrete, proud of the work"
+ * paper: #E6E8E8 · accent: #FFD54A · display: Fira Sans Extra Condensed · body: Golos Text · hero: yellow field, giant condensed headline left, five shield bars with real projects right · nav: graphite bar with phone · footer: graphite contact strip · imagery: client photos · signature: five bars of the logo shield as windows onto five projects
+ * axes: light/condensed-grotesque/yellow · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, site photos are phone shots, so they are cropped tall and shown in groups */
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-cyrillic-800-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: swap; src: url("@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: swap; src: url("@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+/* Hallmark · waive 23 · yellow field is the approved concept (posture: drenched), it is the brand colour of the logo · concept.md §5 */
+/* Hallmark · waive 7b · white is in the approved palette of concept.md · contrast */
+/* Hallmark · waive 39b · 56px controls: main action is a phone call, large targets for use on site · concept.md §10 */
+:root {
+  --color-bg: #E6E8E8;
+  --color-text: #17191B;
+  --color-accent: #FFD54A;
+  --color-accent-ink: #17191B;
+  --color-paper: #FFFFFF;
+  --color-steel: #55606A;
+  --color-line: #17191B2E;
+  --color-line-dark: #FFFFFF38;
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --radius: 0px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --space: clamp(1.25rem, 0.6rem + 2.4vw, 4rem);
+  --block: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --container: 1360px;
+  --header-h: 72px;
+  --t-hero: clamp(3rem, 1rem + 5.3vw, 5.75rem);
+  --t-1: clamp(2.75rem, 1.8rem + 3.9vw, 5.5rem);
+  --t-2: clamp(1.9rem, 1.5rem + 1.5vw, 2.75rem);
+  --t-lead: clamp(1.125rem, 1.05rem + .4vw, 1.375rem);
+}
